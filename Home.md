@@ -51,9 +51,42 @@ In this project, I used explicit event versioning for event ordering.
 ### Building the application
 maven clean verify
 
-Build log -
+[Build Log](https://github.com/PavanMorusupalli/ordermanagementsystem/blob/master/Build_log)
 
 ### Starting the application
-java -jar target\order-management-system-1.0-SNAPSHOT.jar server src/environments/development.yml
+**java -jar target\order-management-system-1.0-SNAPSHOT.jar server src/environments/development.yml**
 
-### Example usage
+### Available Commands
+* **Create a new order**
+
+`POST    /order (com.mdaqtest.ordermanagementsystem.port.incoming.adaptor.resources.order.OrderResource)`
+
+* **Amend a quantity on an existing order**
+
+`POST    /order_amend/{id} (com.mdaqtest.ordermanagementsystem.port.incoming.adaptor.resources.order.amend.AmendResource)`
+
+* **Cancel an existing order**
+
+`POST    /order_cancel/{id} (com.mdaqtest.ordermanagementsystem.port.incoming.adaptor.resources.order.cancel.CancelResource)`
+
+* **Get latest state of a given order**
+
+`GET     /order_state/{id} (com.mdaqtest.ordermanagementsystem.port.incoming.adaptor.resources.order.OrderStateResource)`
+
+* **Get all the states of a given Order**
+
+`GET     /order_states/{id} (com.mdaqtest.ordermanagementsystem.port.incoming.adaptor.resources.order.OrderStatesResource)`
+
+* **Get latest state of Trade**
+
+`GET     /trade_state/{id} (com.mdaqtest.ordermanagementsystem.projection.trade.TradeStateResource)`
+
+* **Get all the states of a Trade**
+
+`GET     /trade_states/{id} (com.mdaqtest.ordermanagementsystem.projection.trade.TradeStatesResource)`
+
+### Usage examples
+
+
+
+
