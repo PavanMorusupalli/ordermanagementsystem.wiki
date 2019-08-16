@@ -87,6 +87,101 @@ maven clean verify
 
 ### Usage examples
 
+* **Request - New Order creation, OrderId = 123**
 
+`>>curl http://localhost:8080/order -X POST -H "Content-Type: application/json" -d @"https://github.com/PavanMorusupalli/ordermanagementsystem/blob/master/order.txt"`
 
+* **Get the state of the Order(OrderId=123)**
+
+`>>curl http://localhost:8080/order_state/123`
+
+Output
+
+{"orderId":123,"timestamp":1565959112901,"version":1,"securityId":"ITG","quantity":200,"price":100,"leavesQuantity":200,"direction":"BUY","accountNumber":"ITG","request":"NEW","orderState":"NEW_ACCEPTED","type":"ORDER_CREATE"}
+
+* **Request - Amend of quantity = -100 is sent to OMS for OrderId = 123"**
+
+`>>curl http://localhost:8080/order_amend/123 -X POST -H "Content-Type: application/json" -d @"https://github.com/PavanMorusupalli/ordermanagementsystem/blob/master/order_modify.txt"`
+
+* **Get the latest state of the Order(OrderId=123)**
+
+`>>curl http://localhost:8080/order_state/123`
+
+Output
+
+{"orderId":123,"timestamp":1565959152802,"version":2,"securityId":"ITG","quantity":200,"leavesQuantity":100,"price":100,"direction":"BUY","accountNumber":"ITG","request":"AMEND","orderState":"AMEND_ACCEPTED","type":"ORDER_AMEND"}
+
+* ** Get all the available states of the Order(OrderId=123)**
+
+`>>curl http://localhost:8080/order_states/123`
+
+Output
+
+[{"orderId":123,"timestamp":1565959112901,"version":1,"securityId":"ITG","quantity":200,"price":100,"leavesQuantity":200,"direction":"BUY","accountNumber":"ITG","request":"NEW","orderState":"NEW_ACCEPTED","type":"ORDER_CREATE"},{"orderId":123,"timestamp":1565959152802,"version":2,"securityId":"ITG","quantity":200,"leavesQuantity":100,"price":100,"direction":"BUY","accountNumber":"ITG","request":"AMEND","orderState":"AMEND_ACCEPTED","type":"ORDER_AMEND"}]
+
+* **Get the latest state of Trade(OrderId=123)**
+
+`>>curl http://localhost:8080/trade_state/123`
+
+Output
+
+{"orderId":123,"securityId":"ITG","quantity":200,"leavesQuantity":100,"price":100,"direction":"BUY","accountNumber":"ITG","tradeId":1123,"tradedQuantity":100,"tradedPrice":100,"timestamp":1565959152802,"version":2,"state":"AMEND"}
+
+* **Get all the states of Trade(OrderId=123)**
+
+`>>curl http://localhost:8080/trade_states/123`
+
+Output
+
+[{"orderId":123,"securityId":"ITG","quantity":200,"leavesQuantity":200,"price":100,"direction":"BUY","accountNumber":"ITG","tradeId":1123,"tradedQuantity":0,"tradedPrice":0,"timestamp":1565959112901,"version":1,"state":"NEW"},{"orderId":123,"securityId":"ITG","quantity":200,"leavesQuantity":100,"price":100,"direction":"BUY","accountNumber":"ITG","tradeId":1123,"tradedQuantity":100,"tradedPrice":100,"timestamp":1565959152802,"version":2,"state":"AMEND"}]
+
+* **Request - send a cancel order(OrderId=123)**
+
+`>>curl http://localhost:8080/order_cancel/123 -X POST -H "Content-Type: application/json"`
+
+* **Get the latest state of the Order(OrderId=123)**
+
+`>>curl http://localhost:8080/order_state/123`
+
+Output
+
+{"orderId":123,"timestamp":1565959259271,"version":3,"securityId":"ITG","quantity":200,"leavesQuantity":0,"price":100,"direction":"BUY","accountNumber":"ITG","request":"CANCEL","type":"ORDER_CANCEL"}
+
+* **Get all the states of the Order(OrderId=123)**
+
+`>>curl http://localhost:8080/order_states/123`
+
+Output
+
+[{"orderId":123,"timestamp":1565959112901,"version":1,"securityId":"ITG","quantity":200,"price":100,"leavesQuantity":200,"direction":"BUY","accountNumber":"ITG","request":"NEW","orderState":"NEW_ACCEPTED","type":"ORDER_CREATE"},{"orderId":123,"timestamp":1565959152802,"version":2,"securityId":"ITG","quantity":200,"leavesQuantity":100,"price":100,"direction":"BUY","accountNumber":"ITG","request":"AMEND","orderState":"AMEND_ACCEPTED","type":"ORDER_AMEND"},{"orderId":123,"timestamp":1565959259271,"version":3,"securityId":"ITG","quantity":200,"leavesQuantity":0,"price":100,"direction":"BUY","accountNumber":"ITG","request":"CANCEL","type":"ORDER_CANCEL"}]
+
+* **Get the latest state of Trade(OrderId=123)**
+
+`>>curl http://localhost:8080/trade_state/123`
+
+Output
+
+{"orderId":123,"securityId":"ITG","quantity":200,"leavesQuantity":0,"price":100,"direction":"BUY","accountNumber":"ITG","tradeId":1123,"tradedQuantity":0,"tradedPrice":0,"timestamp":1565959259271,"version":3,"state":"CANCEL"}
+
+* **Get all the states of Trade(OrderId=123)**
+
+`>>curl http://localhost:8080/trade_states/123`
+
+Output
+
+[{"orderId":123,"securityId":"ITG","quantity":200,"leavesQuantity":200,"price":100,"direction":"BUY","accountNumber":"ITG","tradeId":1123,"tradedQuantity":0,"tradedPrice":0,"timestamp":1565959112901,"version":1,"state":"NEW"},{"orderId":123,"securityId":"ITG","quantity":200,"leavesQuantity":100,"price":100,"direction":"BUY","accountNumber":"ITG","tradeId":1123,"tradedQuantity":100,"tradedPrice":100,"timestamp":1565959152802,"version":2,"state":"AMEND"},{"orderId":123,"securityId":"ITG","quantity":200,"leavesQuantity":0,"price":100,"direction":"BUY","accountNumber":"ITG","tradeId":1123,"tradedQuantity":0,"tradedPrice":0,"timestamp":1565959259271,"version":3,"state":"CANCEL"}]
+
+## Assumptions -
+1. Trade will be automatically triggered, once the order state goes to NEW_ACCEPTED.
+
+2. We can only amend/modify Quantity of the order. No other field changes are accepted as of now.
+
+### What can be done better?
+1. To use a better message bus library like "Kafka" or use framework like "Eventuate" for Event Sourcing, which internally uses Kafka and MySQL.
+
+2. To use Cassandra or Redis for in-memory event store(s).
+
+3. More scenario testing along with integration tests.
+
+4. UI for clients for Command/Query.
 
