@@ -44,19 +44,19 @@ In this project, I used explicit event versioning for event ordering.
 * In the read/query side, we use it for commutative reasons, meaning events can come out of order and we can still handle them properly.
 
 ## Running the application:
-### Requirements
+### Requirements -
 * Java 11
 * Maven
 
-### Building the application
+### Building the application -
 maven clean verify
 
 [Build Log](https://github.com/PavanMorusupalli/ordermanagementsystem/blob/master/Build_log)
 
-### Starting the application
-**java -jar target\order-management-system-1.0-SNAPSHOT.jar server src/environments/development.yml**
+### Starting the application -
+_java -jar target\order-management-system-1.0-SNAPSHOT.jar server src/environments/development.yml_
 
-### Available Commands
+### Available Commands -
 * **Create a new order**
 
 `POST    /order (com.mdaqtest.ordermanagementsystem.port.incoming.adaptor.resources.order.OrderResource)`
@@ -85,7 +85,7 @@ maven clean verify
 
 `GET     /trade_states/{id} (com.mdaqtest.ordermanagementsystem.projection.trade.TradeStatesResource)`
 
-### Usage examples
+### **Usage examples** -
 
 * **Request - New Order creation, OrderId = 123**
 
@@ -176,7 +176,7 @@ Output
 
 2. We can only amend/modify Quantity of the order. No other field changes are accepted as of now.
 
-### What can be done better?
+## What can be done better?
 1. To use a better message bus library like "Kafka" or use framework like "Eventuate" for Event Sourcing, which internally uses Kafka and MySQL.
 
 2. To use Cassandra or Redis for in-memory event store(s).
@@ -184,4 +184,3 @@ Output
 3. More scenario testing along with integration tests.
 
 4. UI for clients for Command/Query.
-
