@@ -111,7 +111,7 @@ Output
 
 {"orderId":123,"timestamp":1565959152802,"version":2,"securityId":"ITG","quantity":200,"leavesQuantity":100,"price":100,"direction":"BUY","accountNumber":"ITG","request":"AMEND","orderState":"AMEND_ACCEPTED","type":"ORDER_AMEND"}
 
-* ** Get all the available states of the Order(OrderId=123)**
+* **Get all the available states of the Order(OrderId=123)**
 
 `>>curl http://localhost:8080/order_states/123`
 
@@ -184,3 +184,5 @@ Output
 3. More scenario testing along with integration tests.
 
 4. UI for clients for Command/Query.
+
+5. Entitlement service and security.
