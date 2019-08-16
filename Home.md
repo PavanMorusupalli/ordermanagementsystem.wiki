@@ -186,3 +186,5 @@ Output
 4. UI for clients for Command/Query.
 
 5. Entitlement service and security.
+
+6. Better Javadoc.
