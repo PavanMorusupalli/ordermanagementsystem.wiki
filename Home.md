@@ -23,11 +23,6 @@ Event Sourcing ensures that all changes to application state are stored as a seq
 ### Ports and Adapter structure -
 For the Domain Model, I chose the Ports and Adapters structure because to decouple the application's core logic from the services it uses. This allows different services to be plugged in, and it allows the application to be run without these services.
 
-### Order of events -
-I am maintaining event version number for ordering. I used it in two ways,
-* In write/command side, I use it for protecting ourselves from race conditions via optimistic locking;
-* In the read/query side, I use it for commutative reasons, meaning events can come out of order and we can still handle them properly.
-
 ### DDD and Aggregates -
 I chose Aggregate design pattern in Domain-Driven Design. A DDD aggregate is used to maintain cluster of Order related domain objects that can be treated as a single unit. Here, Order and its related items amend and cancel, these will be separate objects, but it's useful to treat the order (together with its line items) as a single aggregate.
 
